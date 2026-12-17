@@ -1,7 +1,7 @@
 {
   "_note": "Sample do Bunnie tự upload qua /admin. Claude không xem, không tải artwork của khách. Khung trống giữ đúng tỉ lệ cho đến khi có ảnh.",
   "management": "admin-upload",
-  "storage": "UPLOAD_DIR (mặc định ./uploads), ngoài thư mục public, không đưa lên GitHub",
+  "storage": "Netlify Blobs (trên Netlify) hoặc thư mục data/ (chạy trên máy), không đưa lên GitHub",
   "categories": [
     {
       "id": "visual-led",

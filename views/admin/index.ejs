@@ -9,20 +9,20 @@
 
   <section class="a-card" aria-labelledby="h-add">
     <h1 id="h-add">Thêm sample</h1>
-    <form method="post" action="/admin/add" enctype="multipart/form-data" class="a-form" data-add-form>
+    <form class="a-form" data-add-form novalidate>
       <label class="field"><span>Nhóm</span>
         <select name="category" required>
           <option value="">Chọn nhóm…</option>
           <% categories.forEach(c => { %><option value="<%= c.id %>"><%= c.name %></option><% }) %>
         </select>
       </label>
-      <label class="field"><span>Ảnh hoặc video (chọn được nhiều file)</span>
-        <input type="file" name="files" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" multiple>
-        <small class="field-hint">Ảnh tự thu nhỏ về 1600px, đổi sang WebP và đóng watermark. Video tối đa 80MB, nên nén trước khi up (720p, dưới 15 giây).</small>
+      <label class="field"><span>Ảnh (chọn được nhiều ảnh)</span>
+        <input type="file" name="files" accept="image/jpeg,image/png,image/webp" multiple>
+        <small class="field-hint">Ảnh tự thu nhỏ về 1600px, đổi sang WebP và đóng watermark ngay trên máy bạn trước khi tải lên.</small>
       </label>
       <label class="field"><span>Hoặc dán link video Google Drive / YouTube</span>
         <input type="url" name="videoUrl" placeholder="https://drive.google.com/file/d/…">
-        <small class="field-hint">Link Drive cần mở quyền "Bất kỳ ai có đường liên kết".</small>
+        <small class="field-hint">Link Drive cần mở quyền "Bất kỳ ai có đường liên kết". Video không tải thẳng lên web để web luôn nhẹ.</small>
       </label>
       <label class="field"><span>Ảnh bìa cho video <small>(không bắt buộc)</small></span>
         <input type="file" name="cover" accept="image/jpeg,image/png,image/webp">
@@ -32,6 +32,7 @@
       </label>
       <label class="a-check"><input type="checkbox" name="hideName"> Ẩn tên dự án (đơn private)</label>
       <button class="btn btn-primary" type="submit" data-add-submit>Thêm sample</button>
+      <p class="a-msg" data-add-msg role="status" hidden></p>
     </form>
   </section>
 
@@ -56,7 +57,7 @@
               <form method="post" action="/admin/item/<%= s.id %>/up"><button type="submit" aria-label="Đưa lên" <%= i === 0 ? 'disabled' : '' %>>↑</button></form>
               <form method="post" action="/admin/item/<%= s.id %>/down"><button type="submit" aria-label="Đưa xuống" <%= i === list.length - 1 ? 'disabled' : '' %>>↓</button></form>
               <form method="post" action="/admin/item/<%= s.id %>/hide"><button type="submit"><%= s.hidden ? 'Hiện' : 'Ẩn' %></button></form>
-              <form method="post" action="/admin/item/<%= s.id %>/delete" onsubmit="return confirm('Xóa sample này?')"><button type="submit" class="a-del">Xóa</button></form>
+              <form method="post" action="/admin/item/<%= s.id %>/delete" data-confirm="Xóa sample này?"><button type="submit" class="a-del">Xóa</button></form>
             </div>
           </li>
         <% }) %>
@@ -64,8 +65,5 @@
     </section>
   <% }) %>
 </main>
-<script>
-  const f = document.querySelector('[data-add-form]');
-  f && f.addEventListener('submit', () => { const b = f.querySelector('[data-add-submit]'); b.disabled = true; b.textContent = 'Đang tải lên…'; });
-</script>
+<script src="/js/admin.js" defer></script>
 </body></html>

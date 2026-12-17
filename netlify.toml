@@ -1,0 +1,28 @@
+# Cấu hình deploy Netlify
+[build]
+  publish = "public"
+  command = "echo 'Không cần build'"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["views/**", "content/**", "lib/**"]
+  external_node_modules = ["ejs", "express", "marked", "serverless-http", "@netlify/blobs", "compression"]
+
+# Function netlify/functions/app.mjs nhận mọi đường dẫn (config.path = "/*"),
+# nhưng file tĩnh trong public/ (CSS, JS, font, logo, sample) được ưu tiên (preferStatic).
+
+[[headers]]
+  for = "/samples/*"
+  [headers.values]
+    X-Robots-Tag = "noai, noimageai, noimageindex"
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noai, noimageai"
