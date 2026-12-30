@@ -34,7 +34,16 @@
     ],
     "more": true
   },
-  "milestones": [],
+  "milestones": [
+    {
+      "value": "2024",
+      "label": "bắt đầu hoạt động"
+    },
+    {
+      "value": "10+",
+      "label": "quốc gia có LED của Bunnie"
+    }
+  ],
   "ledReach": {
     "vietnam": "Hầu hết các màn LED được phép chạy quảng cáo thương mại tại Việt Nam",
     "international": [
