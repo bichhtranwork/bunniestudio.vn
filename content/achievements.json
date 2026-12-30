@@ -2,14 +2,51 @@
   "_note": "Thành tựu được phép công khai. Nguồn: Bunnie Studio cung cấp.",
   "shows": {
     "title": "Có mặt ở mọi đêm diễn của",
-    "items": ["Em Xinh Say Hi", "Anh Trai Say Hi", "Chị Đẹp Đạp Gió Rẽ Sóng", "Anh Trai Vượt Ngàn Chông Gai"],
-    "products": ["Booth", "Freebies", "Roadshow", "LED"],
+    "items": [
+      "Em Xinh Say Hi",
+      "Anh Trai Say Hi",
+      "Chị Đẹp Đạp Gió Rẽ Sóng",
+      "Anh Trai Vượt Ngàn Chông Gai"
+    ],
+    "products": [
+      "Booth",
+      "Freebies",
+      "Roadshow",
+      "LED"
+    ],
     "note": "Tất cả concert và đêm diễn đều có sản phẩm của Bunnie."
   },
   "events": {
-    "fanMeetings": ["Fan meeting Trịnh Thăng Bình", "Fan meeting Lời Đề Nghị Của Công Tố Viên"],
-    "music": ["WeYoung", "V Concert"]
+    "fanMeetings": [
+      "Trịnh Thăng Bình",
+      "Lời Đề Nghị Của Công Tố Viên",
+      "Khemjira",
+      "LingOrm"
+    ],
+    "concerts": [
+      "EXO",
+      "BIGBANG",
+      "Hà Anh Tuấn"
+    ],
+    "music": [
+      "WeYoung",
+      "V Concert"
+    ],
+    "more": true
   },
   "ledLocations": [],
-  "milestones": []
+  "milestones": [],
+  "ledReach": {
+    "vietnam": "Hầu hết các màn LED tại Việt Nam",
+    "international": [
+      "New York (Times Square)",
+      "Las Vegas",
+      "Thái Lan",
+      "Hàn Quốc",
+      "Nhật Bản",
+      "Trung Quốc"
+    ],
+    "more": true
+  },
+  "_todo": "ledLocations: chờ danh sách địa chỉ LED từ project design agency của Bunnie"
 }
