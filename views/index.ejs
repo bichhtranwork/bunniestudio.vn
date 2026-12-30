@@ -16,7 +16,7 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <img class="hero-logo" src="/brand/logo.svg" alt="Logo Bunnie Studio" width="128" height="119">
-      <h1 class="display hero-title">Chào mừng bạn đến với nhà Thỏ</h1>
+      <h1 class="display hero-title" aria-label="Chào mừng bạn đến với nhà Thỏ"><% "Chào mừng bạn đến với nhà Thỏ".split(" ").forEach((w, i) => { %><span class="w" aria-hidden="true" style="--i:<%= i %>"><%= w %></span> <% }) %></h1>
       <p class="lead">Bunnie thiết kế các sản phẩm với đa dạng concept, đem idea của bạn từ brief đến thành phẩm hoàn chỉnh. Hãy cùng khám phá xem nhà Thỏ có gì nhé!</p>
       <div class="actions">
         <a class="btn btn-primary" href="#gui-brief">Gửi brief</a>
@@ -24,7 +24,7 @@
       </div>
       <dl class="stats">
         <% c.site.stats.forEach(s => { %>
-          <div><dt><%= s.label %></dt><dd class="num"><%= s.value %></dd></div>
+          <div><dt><%= s.label %></dt><dd class="num" data-count="<%= s.value %>"><%= s.value %></dd></div>
         <% }) %>
       </dl>
     </div>
@@ -45,6 +45,17 @@
     </figure>
   </div>
 </section>
+
+<!-- ============ DẢI CHẠY ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-row ticker-words">
+    <% for (let k = 0; k < 2; k++) { %><div class="ticker-track"><% ['Visual LED','Booth','Khăn bandana','Gift','Ấn phẩm in','Edit video','Illustration'].forEach(t => { %><span><%= t %></span><svg viewBox="0 0 24 24" class="spark"><path d="M12 0c.9 6.6 5.4 11.1 12 12-6.6.9-11.1 5.4-12 12-.9-6.6-5.4-11.1-12-12C6.6 11.1 11.1 6.6 12 0z"/></svg><% }) %></div><% } %>
+  </div>
+  <div class="ticker-row ticker-pics">
+    <% const pics = c.sampleItems.filter(s => s.type === 'image' && s.category !== 'thanh-pham').slice(0, 14); %>
+    <% for (let k = 0; k < 2; k++) { %><div class="ticker-track"><% pics.forEach(s => { %><img src="<%= s.thumb %>" alt="" loading="lazy" draggable="false" width="<%= s.w %>" height="<%= s.h %>"><% }) %></div><% } %>
+  </div>
+</div>
 
 <!-- ============ SẢN PHẨM ============ -->
 <section class="section" id="san-pham" aria-labelledby="h-san-pham">
@@ -95,7 +106,7 @@
 
     <div class="filters" role="tablist" aria-label="Lọc sample theo loại" data-filters>
       <button type="button" role="tab" aria-selected="true" data-filter="all">Tất cả</button>
-      <% c.samples.categories.filter(k => k.id !== 'thanh-pham' && k.id !== 'edit-video').concat([{id:'illustration', name:'Illustration & typo'}]).forEach(k => { if (!byCat(k.id).length) return; %>
+      <% c.samples.categories.filter(k => k.id !== 'thanh-pham' && k.id !== 'edit-video').forEach(k => { if (!byCat(k.id).length) return; %>
         <button type="button" role="tab" aria-selected="false" data-filter="<%= k.id %>"><%= k.name %></button>
       <% }) %>
     </div>
@@ -316,7 +327,7 @@
       <h2 class="display h2" id="h-quy-trinh">Quy trình làm việc</h2>
       <p>Từ tin nhắn đầu tiên đến file final. Bước nào cũng có Bunnie đồng hành.</p>
     </header>
-    <ol class="steps">
+    <ol class="steps" data-steps>
       <% c.rules.steps.forEach(s => { const detail = s.n === 4; %>
         <li class="step<%= detail ? ' step-more' : '' %>"<%= detail ? ' tabindex=0' : '' %>>
           <span class="step-n num" aria-hidden="true"><%= s.n %></span>

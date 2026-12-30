@@ -448,3 +448,63 @@ input:focus,select:focus{outline:none;border-color:var(--rasp);box-shadow:0 0 0 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* =========================================================
+   MOTION (Đợt 1): chỉ chạy khi có JS và người xem không bật giảm chuyển động
+   ========================================================= */
+
+/* Hero: chữ tiêu đề bật lên từng từ */
+.hero-title .w{display:inline-block}
+.has-motion .hero-title .w{opacity:0;transform:translateY(.55em) rotate(4deg);animation:word-in .7s var(--ease) forwards;animation-delay:calc(.25s + var(--i) * .07s)}
+@keyframes word-in{to{opacity:1;transform:none}}
+.has-motion .hero-logo{animation:logo-pop .8s cubic-bezier(.34,1.56,.64,1) .05s both}
+@keyframes logo-pop{from{opacity:0;transform:scale(.4) rotate(-25deg)}}
+.has-motion .hero-copy .lead,.has-motion .hero-copy .actions,.has-motion .stats{animation:fade-up .7s var(--ease) both}
+.has-motion .hero-copy .lead{animation-delay:.75s}.has-motion .hero-copy .actions{animation-delay:.9s}.has-motion .stats{animation-delay:1.05s}
+@keyframes fade-up{from{opacity:0;transform:translateY(24px)}}
+.has-motion .led{animation:led-rise 1s var(--ease) .1s both}
+@keyframes led-rise{from{opacity:0;transform:translateY(40px) scale(.96)}}
+
+/* Dải chạy: chữ lớn + sample */
+.ticker{overflow:hidden;background:var(--rasp);color:#fff;padding-block:clamp(14px,2vw,22px);display:grid;gap:clamp(12px,1.6vw,18px);transform:rotate(-1.2deg);margin-block:clamp(.5rem,2vw,1.5rem) clamp(1rem,3vw,2rem);width:104%;margin-left:-2%}
+.ticker-row{display:flex;width:max-content}
+.ticker-track{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);padding-right:clamp(18px,2.4vw,34px);flex:none}
+.ticker-words span{font-family:var(--f-num);font-weight:900;font-size:clamp(2rem,5.2vw,4.4rem);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.ticker .spark{width:clamp(18px,2.2vw,30px);height:auto;fill:var(--blush);flex:none}
+.ticker-pics img{height:clamp(84px,10vw,132px);width:auto;border-radius:10px;flex:none;box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
+.has-motion .ticker-words{animation:marquee 38s linear infinite}
+.has-motion .ticker-pics{animation:marquee 52s linear infinite reverse}
+.ticker:hover .ticker-row{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Mục xuất hiện: tiêu đề quét sáng như màn LED bật, nội dung trồi lên lần lượt */
+.has-motion [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .55s var(--ease),transform .65s var(--ease);transition-delay:calc(var(--d,0) * 60ms)}
+.has-motion [data-reveal].is-in{opacity:1;transform:none}
+.has-motion .section-head .display{position:relative;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.has-motion .section-head.is-in .display{clip-path:inset(0 -4% 0 0)}
+.has-motion .section-head .display::after{content:"";position:absolute;top:-8%;bottom:-8%;width:.18em;left:0;background:linear-gradient(var(--blush),#fff,var(--blush));box-shadow:0 0 24px 6px rgba(238,142,170,.65);opacity:0;border-radius:2px}
+.has-motion .section-head.is-in .display::after{animation:scan .9s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes scan{0%{left:0;opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+
+/* Thẻ sản phẩm nghiêng theo chuột */
+.has-motion .product{transform-style:preserve-3d;transition:transform .25s ease-out,border-color .2s}
+.has-motion .product.is-tilting{transition:transform .08s linear,border-color .2s}
+
+/* Quy trình: đường tiến trình chạy theo cuộn trang */
+.steps{position:relative}
+.has-motion .steps::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--rasp);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:1}
+.has-motion .step{border-top-color:var(--line);transition:border-color .4s}
+.has-motion .step.is-lit{border-top-color:var(--ink)}
+.has-motion .step .step-n{transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .3s;transform:scale(.7);color:var(--line)}
+.has-motion .step.is-lit .step-n{transform:none;color:var(--rasp)}
+@media(min-width:720px){.has-motion .steps::before{display:none}}
+
+/* Số đếm */
+.num[data-count]{font-variant-numeric:tabular-nums}
+
+@media(prefers-reduced-motion:reduce){
+  .has-motion [data-reveal]{opacity:1;transform:none}
+  .has-motion .section-head .display{clip-path:none}
+  .ticker-row{animation:none!important}
+}
+main{overflow-x:clip}

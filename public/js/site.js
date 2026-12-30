@@ -14,6 +14,55 @@
   document.addEventListener('contextmenu', (e) => { if (e.target.closest('img, video, .gallery, .strip, .lightbox')) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (e.target.closest('img, video')) e.preventDefault(); });
 
+  /* ---------- Motion (Đợt 1) ---------- */
+  const motion = document.documentElement.classList.contains('has-motion');
+  if (motion) {
+    // Gắn hiệu ứng xuất hiện cho tiêu đề mục và các khối nội dung chính
+    const groups = ['.section-head', '.products > *', '.gallery-item', '.strip-item', '.price-row', '.not-listed', '.est-controls', '.est-stage', '.cal', '.acc', '.fee-table', '.chat', '.brief', '.alt-contact', '.key-facts > *'];
+    groups.forEach((sel) => $$(sel).forEach((el, i) => { el.dataset.reveal = ''; el.style.setProperty('--d', /gallery|strip|price|acc/.test(sel) ? i % 4 : Math.min(i, 6)); }));
+    const rio = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('is-in'); rio.unobserve(en.target);
+    }), { rootMargin: '0px 0px -4% 0px', threshold: 0 });
+    $$('[data-reveal]').forEach((el) => rio.observe(el));
+
+    // Chỉ số đếm từ 0 lên khi xuất hiện
+    const countUp = (el) => {
+      const m = el.dataset.count.match(/^(\d+)(.*)$/); if (!m) return;
+      const end = Number(m[1]), suffix = m[2], t0 = performance.now(), dur = 1400;
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(end * e) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = '0' + suffix; requestAnimationFrame(tick);
+    };
+    const cio = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { setTimeout(() => countUp(en.target), 900); cio.unobserve(en.target); } }), { threshold: 0.6 });
+    $$('[data-count]').forEach((el) => cio.observe(el));
+
+    // Quy trình: lần lượt sáng từng bước
+    const steps = $('[data-steps]');
+    if (steps) new IntersectionObserver((ents, o) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      $$('.step', steps).forEach((s, i) => setTimeout(() => s.classList.add('is-lit'), 200 + i * 220));
+      o.disconnect();
+    }), { threshold: 0.25 }).observe(steps);
+
+    // Thẻ sản phẩm nghiêng theo chuột (máy có chuột)
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      $$('.product:not(.product-wide)').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          card.classList.add('is-tilting');
+          card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
+        });
+        card.addEventListener('pointerleave', () => { card.classList.remove('is-tilting'); card.style.transform = ''; });
+      });
+    }
+  } else {
+    $$('.step').forEach((s) => s.classList.add('is-lit'));
+  }
+
   /* ---------- Header ---------- */
   const header = $('[data-header]');
   const onScroll = () => header && header.classList.toggle('is-scrolled', scrollY > 8);
