@@ -34,10 +34,9 @@
     ],
     "more": true
   },
-  "ledLocations": [],
   "milestones": [],
   "ledReach": {
-    "vietnam": "Hầu hết các màn LED tại Việt Nam",
+    "vietnam": "Hầu hết các màn LED được phép chạy quảng cáo thương mại tại Việt Nam",
     "international": [
       "New York (Times Square)",
       "Las Vegas",
@@ -47,6 +46,5 @@
       "Trung Quốc"
     ],
     "more": true
-  },
-  "_todo": "ledLocations: chờ danh sách địa chỉ LED từ project design agency của Bunnie"
+  }
 }
